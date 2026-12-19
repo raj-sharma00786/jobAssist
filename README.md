@@ -6,7 +6,7 @@ A full-stack placement-preparation workspace for students preparing for internsh
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)
 ![Prisma](https://img.shields.io/badge/Prisma-ORM-2d3748?logo=prisma)
-![Database](https://img.shields.io/badge/Database-TiDB%20%2F%20MySQL--compatible-4479A1?logo=mysql)
+![Database](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql)
 ![AI](https://img.shields.io/badge/AI-Gemini-4285F4?logo=google)
 
 **Live application:** https://job-assist-bice.vercel.app/
@@ -115,7 +115,7 @@ The application uses **Next.js as a full-stack framework**. React components pro
 └─────────────────────────────────┼─────────────────────────────┘
                                   │
                    ┌──────────────▼──────────────┐
-                   │ TiDB Cloud / MySQL-compatible│
+                   │ PostgreSQL                  │
                    │ Users · Problems · Progress  │
                    │ Hackathons · Interview data  │
                    └──────────────────────────────┘
@@ -164,8 +164,8 @@ The application uses **Next.js as a full-stack framework**. React components pro
 | Authentication | NextAuth.js, Google OAuth, Prisma Adapter | Sign-in, sessions, user/account persistence |
 | Server-side application | Next.js Route Handlers and Server Actions | API endpoints and authenticated mutations |
 | ORM | Prisma 7 | Typed database queries and schema management |
-| Database adapter | `@tidbcloud/prisma-adapter` | Prisma connectivity to TiDB Cloud |
-| Database | TiDB Cloud using the MySQL-compatible Prisma provider | Persistent application data |
+| Database adapter | `@prisma/adapter-pg` and `pg` | Prisma connectivity to PostgreSQL |
+| Database | PostgreSQL using the Prisma PostgreSQL provider | Persistent application data |
 | AI | Gemini 2.5 Flash API | Resume analysis and STAR mock interview |
 | External data | Clist API | Upcoming coding contests |
 | PDF parsing | `pdf-parse` | Extract text from uploaded PDF resumes |
@@ -208,7 +208,7 @@ jobAssist/
 │   └── ThemeToggle.tsx             # Theme switcher
 ├── lib/
 │   ├── auth.ts                     # NextAuth configuration and callbacks
-│   └── prisma.ts                   # Prisma client and TiDB adapter setup
+│   └── prisma.ts                   # Prisma client and PostgreSQL adapter setup
 ├── prisma/
 │   ├── migrations/                 # Database migration history
 │   ├── schema.prisma               # Models and relations
@@ -264,7 +264,7 @@ The Prisma schema defines the following models:
 | `Hackathon` | Hackathon listing details | Stores organizer, deadline, tags, and registration URL |
 | `ResumeScan` | Intended persisted resume-analysis data | One-to-one with user in the schema; current API route does not write to it |
 
-The repository's current Prisma schema declares `provider = "mysql"`, and the Prisma client setup uses the TiDB Cloud adapter. Configure a compatible database and adapter consistently with this checked-in version before applying migrations. If your deployed branch has since migrated to PostgreSQL/Supabase, update this section and the setup instructions to match that branch.
+The Prisma schema uses `provider = "postgresql"`. Set `DATABASE_URL` to your PostgreSQL connection string in `.env`. Run `npx prisma migrate deploy` to apply the checked-in migrations and `npx prisma generate` to generate the client. Use `npx prisma db seed` to populate the initial datasets on a fresh database. The seed script replaces existing problem, submission, interview and hackathon data.
 
 ## API Routes and Server Actions
 
